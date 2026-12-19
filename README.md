@@ -1,6 +1,6 @@
 # 🚀 Zero → AI Engineer in 6 Months
 
-![Zero to AI Engineer Roadmap](./assets/roadmap-thumbnail.png)
+<img src="assets/roadmap-thumbnail.png" alt="roadmapThumbnail" hight="450" width="400"/>
 
 > A structured, hands-on 6-month curriculum and project repository covering the full spectrum of AI Engineering: from core math and Python to Deep Learning, LLMs, MLOps, and Production AI Systems.
 
