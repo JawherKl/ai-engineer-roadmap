@@ -1,6 +1,6 @@
 # Month 1 — Core Foundations
 
-> Goal: Build the mathematical, programming, and statistical bedrock required to engineer AI systems — and prove it with a real value-engineering case.
+> Goal: Build the mathematical, programming, and statistical bedrock required to engineer AI systems and prove it with a real value-engineering case.
 
 ## 🎯 Learning Objectives
 
