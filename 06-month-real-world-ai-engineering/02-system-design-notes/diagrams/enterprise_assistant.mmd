@@ -1,0 +1,21 @@
+flowchart TD
+  User --> Gateway[API Gateway + OIDC]
+  Gateway --> Orchestrator[Bounded Orchestrator]
+  Orchestrator --> Guard[Input Guardrails]
+  Guard --> Router{Intent Router}
+  Router -->|Knowledge| ACL[Tenant ACL Filter]
+  ACL --> Vector[Vector Search]
+  Vector --> Rerank[Optional Reranker]
+  Rerank --> LLM[Primary Generator]
+  LLM --> Fallback[Fallback / Abstain]
+  Router -->|Read| ReadTools[Allowlisted Read Tools]
+  Router -->|Write| Approval[Human Approval]
+  Approval --> WriteTool[Idempotent Write Tool]
+  LLM --> OutputGuard[Output + Citation Check]
+  ReadTools --> OutputGuard
+  WriteTool --> Audit[Audit Log]
+  OutputGuard --> Gateway
+  Orchestrator --> Telemetry[Traces / Metrics / Cost]
+  Ingestion[Ingestion Queue] --> Embed[Embedding Worker]
+  Embed --> Vector
+  Registry[Model / Prompt / Index Registry] -.versions.-> LLM
