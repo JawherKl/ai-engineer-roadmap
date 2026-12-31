@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ai-systems
+  labels:
+    app.kubernetes.io/part-of: ai-engineer-roadmap
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: containerized-ml-api-config
+  namespace: ai-systems
+data:
+  APP_ENV: "production"
+  LOG_LEVEL: "INFO"
+  MAX_BATCH_SIZE: "128"
+  MODEL_PATH: "/app/ml_api/artifacts/model.joblib"

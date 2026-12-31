@@ -1,0 +1,21 @@
+syntax = "proto3";
+package ai_engineer.inference.v1;
+
+message CustomerFeatures {
+  double monthly_fee = 1;
+  int32 tenure_months = 2;
+  int32 support_tickets = 3;
+  double sessions_per_month = 4;
+  int32 last_login_days_ago = 5;
+}
+message PredictionRequest { CustomerFeatures features = 1; }
+message PredictionResponse {
+  double churn_probability = 1;
+  bool churn_risk = 2;
+  string model_version = 3;
+  string request_id = 4;
+}
+service ChurnInference {
+  rpc Predict(PredictionRequest) returns (PredictionResponse);
+  rpc PredictBatch(stream PredictionRequest) returns (stream PredictionResponse);
+}

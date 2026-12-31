@@ -1,0 +1,29 @@
+name: Month 5 CI
+on:
+  pull_request:
+    paths:
+      - "05-month-ai-systems-mlops/**"
+  push:
+    branches: [main]
+    paths:
+      - "05-month-ai-systems-mlops/**"
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 05-month-ai-systems-mlops/mini-project/containerized_ml_api
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: 05-month-ai-systems-mlops/requirements.txt
+      - run: python -m pip install --upgrade pip
+      - run: pip install -r ../../requirements.txt ruff
+      - run: python -m compileall -q ml_api train_model.py
+      - run: ruff check --select E9,F ml_api train_model.py tests
+      - run: pytest -q
