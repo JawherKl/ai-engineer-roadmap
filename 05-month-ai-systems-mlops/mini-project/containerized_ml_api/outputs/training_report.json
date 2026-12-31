@@ -1,0 +1,24 @@
+{
+  "model_name": "saas-churn-risk",
+  "model_version": "1.0.0",
+  "dataset": "synthetic_saas_churn",
+  "n_samples": 6000,
+  "n_train": 4800,
+  "n_test": 1200,
+  "positive_rate": 0.36717,
+  "metrics": {
+    "roc_auc": 0.74765,
+    "accuracy": 0.68333,
+    "precision": 0.55787,
+    "recall": 0.66667
+  },
+  "fit_seconds": 1.1924,
+  "feature_names": [
+    "monthly_fee",
+    "tenure_months",
+    "support_tickets",
+    "sessions_per_month",
+    "last_login_days_ago"
+  ],
+  "data_notice": "Synthetic educational data; not suitable for production decisions."
+}

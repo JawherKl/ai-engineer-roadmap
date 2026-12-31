@@ -1,0 +1,12 @@
+.venv
+__pycache__
+.pytest_cache
+.ruff_cache
+.git
+.env
+*.pyc
+outputs
+
+ml_api/artifacts/*.joblib
+ml_api/__pycache__
+tests/__pycache__

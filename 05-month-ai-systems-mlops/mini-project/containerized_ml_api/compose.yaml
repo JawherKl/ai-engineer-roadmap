@@ -1,0 +1,43 @@
+services:
+  api:
+    build: .
+    image: ai-engineer-ml-api:local
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: container
+      LOG_LEVEL: INFO
+      MODEL_PATH: /app/ml_api/artifacts/model.joblib
+      MAX_BATCH_SIZE: "128"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=2)"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+    restart: unless-stopped
+  prometheus:
+    image: prom/prometheus:v3.5.0
+    ports: ["9090:9090"]
+    volumes:
+      - ../../05-monitoring-databricks/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    depends_on:
+      api:
+        condition: service_healthy
+  grafana:
+    image: grafana/grafana:12.1.0
+    ports: ["3000:3000"]
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: local-learning-only-change-me
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+    volumes:
+      - ../../05-monitoring-databricks/grafana/datasources:/etc/grafana/provisioning/datasources:ro
+      - ../../05-monitoring-databricks/grafana/dashboards:/var/lib/grafana/dashboards:ro
+      - ../../05-monitoring-databricks/grafana/dashboards/providers.yml:/etc/grafana/provisioning/dashboards/providers.yml:ro
+    depends_on: [prometheus]
