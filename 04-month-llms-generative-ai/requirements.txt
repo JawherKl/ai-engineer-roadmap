@@ -1,0 +1,4 @@
+# Minimal, offline-capable learning and test environment.
+# Install the matching PyTorch wheel separately for your CPU/CUDA/ROCm platform.
+numpy>=1.26
+pytest>=8.0

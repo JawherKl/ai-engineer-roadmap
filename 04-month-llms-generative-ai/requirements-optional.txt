@@ -1,0 +1,12 @@
+# Install only the integrations you plan to exercise.
+# PyTorch: install from https://pytorch.org/get-started/locally/
+transformers>=5.0
+datasets>=3.0
+evaluate>=0.4
+accelerate>=1.0
+sentence-transformers>=3.0
+peft>=0.18
+faiss-cpu>=1.8
+chromadb>=1.0
+pinecone>=6.0
+scikit-learn>=1.4

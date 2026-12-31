@@ -1,0 +1,7 @@
+{"question":"How long are audit logs retained?","relevant_source_ids":["security_and_audit.md"]}
+{"question":"Who can request a standard CSV export?","relevant_source_ids":["data_and_exports.md","roles_and_permissions.md"]}
+{"question":"What is the initial response target for an Enterprise critical outage?","relevant_source_ids":["support_and_service.md"]}
+{"question":"Can an Administrator delete a workspace permanently?","relevant_source_ids":["roles_and_permissions.md"]}
+{"question":"How soon can an owner request a review of an unexpected renewal charge?","relevant_source_ids":["billing_and_refunds.md"]}
+{"question":"How long does an export download link remain available?","relevant_source_ids":["data_and_exports.md"]}
+{"question":"Where does a workspace owner configure SAML single sign-on?","relevant_source_ids":["security_and_audit.md"]}
