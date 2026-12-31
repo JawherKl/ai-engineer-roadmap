@@ -1,0 +1,2 @@
+# Optional external LLM answer provider
+openai>=1.68,<3

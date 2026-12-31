@@ -1,0 +1,12 @@
+services:
+  enterprise-ai-assistant:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      DEFAULT_TENANT_ID: demo
+      GENERATOR_PROVIDER: extractive
+      MONTH5_MODEL_API_URL: ${MONTH5_MODEL_API_URL:-}
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: ["ALL"]
