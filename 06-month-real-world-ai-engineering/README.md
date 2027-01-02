@@ -2,7 +2,7 @@
 
 > **Goal:** turn the capabilities built in Months 1–5 into a portfolio-grade, production-shaped AI system. This month focuses on an enterprise support assistant with RAG, bounded tool use, evaluation, guardrails, operational controls, system design and interview readiness.
 
-This is the capstone phase—not another disconnected tutorial. It intentionally reuses the Month 4 RAG package and can call the Month 5 model-serving API. It also includes a self-contained offline fallback so the capstone remains runnable when optional services are unavailable.
+This is the capstone phase not another disconnected tutorial. It intentionally reuses the Month 4 RAG package and can call the Month 5 model-serving API. It also includes a self-contained offline fallback so the capstone remains runnable when optional services are unavailable.
 
 ## Learning outcomes
 
