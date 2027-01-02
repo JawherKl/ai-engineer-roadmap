@@ -21,7 +21,7 @@ The folder also contains an independent image-classification exercise using the 
 | `implementations/` | Shared reproducibility, device selection, models, training engine, plotting helpers | Small reusable deep-learning toolkit |
 | `mini-project/pytorch_churn_pipeline/` | Same Month 2 features and churn labels, leakage-safe splits/scaling, MLP/LSTM, RF benchmark, business-value threshold tuning, saved inference artifact | End-to-end Month 3 churn comparison and inference script |
 
-## Dossier structure
+## Folder structure
 
 ```text
 03-month-deep-learning-systems/
